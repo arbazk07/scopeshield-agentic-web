@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "payrail_oracle",
+      "front_man": "payrail_oracle_assistant",
+      "aliases": [
+        "payrail_oracle",
+        "payrail_oracle_assistant"
+      ],
+      "url": "payrail_oracle"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

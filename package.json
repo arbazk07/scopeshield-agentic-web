@@ -1,0 +1,22 @@
+{
+  "name": "scopeshield-agentic-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ScopeShield + PayRail Oracle: Two-origin privacy-first freelance contract risk and cross-border payout desk for the Open Agentic Web Challenge.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build:payrail": "node ../open-agentic-web-ref/skills/agentify-website/scripts/build_network.mjs sites/payrail-oracle/payrail_oracle.hocon --manifest sites/payrail-oracle/agent-manifest.json",
+    "build:scopeshield": "node ../open-agentic-web-ref/skills/agentify-website/scripts/build_network.mjs sites/scopeshield/scopeshield_desk.hocon --manifest sites/scopeshield/agent-manifest.json",
+    "build": "npm run build:payrail && npm run build:scopeshield",
+    "check:payrail": "node ../open-agentic-web-ref/skills/agentify-website/scripts/build_network.mjs sites/payrail-oracle/payrail_oracle.hocon --manifest sites/payrail-oracle/agent-manifest.json --check",
+    "check:scopeshield": "node ../open-agentic-web-ref/skills/agentify-website/scripts/build_network.mjs sites/scopeshield/scopeshield_desk.hocon --manifest sites/scopeshield/agent-manifest.json --check",
+    "serve:payrail": "node ../open-agentic-web-ref/skills/agentify-website/scripts/serve_site.mjs sites/payrail-oracle --port 8081 --open-as localhost",
+    "serve:scopeshield": "node ../open-agentic-web-ref/skills/agentify-website/scripts/serve_site.mjs sites/scopeshield --port 8080 --open-as 127.0.0.1",
+    "test": "node --test \"tests/*.test.mjs\" \"sites/scopeshield/tests/*.test.mjs\" \"sites/payrail-oracle/tests/*.test.mjs\"",
+    "conformance:scopeshield": "node ../open-agentic-web-ref/conformance/check_site.mjs http://127.0.0.1:8080/ --local-site",
+    "conformance:payrail": "node ../open-agentic-web-ref/conformance/check_site.mjs http://localhost:8081/ --local-site"
+  }
+}

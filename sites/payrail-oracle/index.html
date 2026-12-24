@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PayRail Oracle — Open Agentic Cross-Border Payout &amp; FX Peer</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./js/payrail-quote-element.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <span class="hero-badge">Open Agentic Web Peer · MVP Profile 0.3 · Public Bridge (callerOrigins: "*")</span>
+      <h1>PayRail Oracle</h1>
+      <p>Deterministic cross-border freelance payout &amp; FX spread comparator. Calculates exact net take-home across 7 payment rails in your browser with zero API key needed—and shares 3 public read-only actions so any peer agentic website can verify fees after a consent card.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="workbench-heading">
+      <h2 id="workbench-heading">Live Payout Comparator (Zero-Key Deterministic Mode)</h2>
+      <form id="oracle-form" class="oracle-form">
+        <div class="field">
+          <label for="amount-usd">Gross Invoice Amount (USD)</label>
+          <input id="amount-usd" name="amountUsd" type="number" min="1" max="1000000" step="1" value="4500" required />
+        </div>
+        <div class="field">
+          <label for="target-currency">Destination Currency</label>
+          <select id="target-currency" name="targetCurrency"></select>
+        </div>
+        <button type="submit" class="btn">Compare 7 Payout Rails</button>
+      </form>
+
+      <div id="oracle-summary" class="stats-grid" aria-live="polite"></div>
+
+      <div id="payout-chart"></div>
+
+      <div tabindex="0" role="region" aria-labelledby="rails-table-caption" class="table-wrapper">
+        <table class="rails-table">
+          <caption id="rails-table-caption">Published fee &amp; FX breakdown per payout rail (sorted by highest net take-home)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Payout Rail</th>
+              <th scope="col">Platform + Fixed Fee</th>
+              <th scope="col">FX Spread</th>
+              <th scope="col">Total Drag</th>
+              <th scope="col">Net Received</th>
+              <th scope="col">Typical ETA</th>
+            </tr>
+          </thead>
+          <tbody id="rails-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="receipt-box">
+        <div>
+          <strong>SHA-256 Quote Digest:</strong>
+          <div id="receipt-hash" class="receipt-hash">Calculating…</div>
+        </div>
+        <div>
+          <button type="button" id="verify-receipt-btn" class="btn btn-secondary">Verify SHA-256</button>
+          <button type="button" id="tamper-receipt-btn" class="btn btn-secondary">Simulate +$1 Tamper</button>
+        </div>
+      </div>
+      <div id="receipt-verify-status" class="verify-status" role="status"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="component-heading">
+      <h2 id="component-heading">Reusable Community Building Block: <code>&lt;payrail-quote&gt;</code> Web Component</h2>
+      <p>Any website or marketplace can embed live payout quotes with one tag, or call this origin's <code>payrail_oracle</code> agent network across origins via its action bridge.</p>
+      <payrail-quote amount="4500" currency="PKR"></payrail-quote>
+      <pre class="embed-code">&lt;script type="module" src="./js/payrail-quote-element.js"&gt;&lt;/script&gt;
+&lt;payrail-quote amount="4500" currency="PKR"&gt;&lt;/payrail-quote&gt;</pre>
+    </section>
+
+    <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask PayRail Oracle (BYOK Multi-Agent Network)</h2>
+      <p>Query our 2-agent Neuro SAN network (<code>payrail_oracle_assistant</code> + <code>fx_fee_analyst</code>) in your browser using your own API key.</p>
+      <p class="assistant-note">Your messages and this page's data go only to the LLM provider you choose in the settings below. PayRail Oracle never stores or sees your key.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the workbench directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

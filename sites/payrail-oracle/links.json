@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "payrail_oracle": {}
+  }
+}

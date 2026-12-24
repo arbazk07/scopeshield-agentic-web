@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "scopeshield_desk",
+  "front_man": "scopeshield_advisor",
+  "available": false,
+  "reason": "This is a static bundle; peer sites invoke read-only rule catalog actions via the browser action bridge."
+}

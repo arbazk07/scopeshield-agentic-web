@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScopeShield — Privacy-First Open Agentic Freelance Contract &amp; Redline Desk</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <span class="hero-badge">Open Agentic Web · MVP Profile 0.3 · Deny-by-Default sly_data + Cross-Origin Peer</span>
+      <h1>ScopeShield</h1>
+      <p>Catch freelance contract traps before signing—without leaking your client's NDA or PII. Runs 12 deterministic risk rules locally in your browser with zero AI key required, strips names/emails/IBANs automatically, calls <strong>PayRail Oracle</strong> on a second origin after a consent card for live net-payout math, and seals hash-chained SHA-256 negotiation briefs behind an explicit confirmation dialog.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="input-heading">
+      <h2 id="input-heading">1. Browser-Local Contract Vault &amp; PII Redactor (Zero-Key Deterministic Mode)</h2>
+      <div class="controls-grid">
+        <div class="field">
+          <label for="sample-select">Load Sample Contract</label>
+          <select id="sample-select"></select>
+        </div>
+        <div class="field">
+          <label for="invoice-amount">Invoice / Scope Amount (USD)</label>
+          <input id="invoice-amount" type="number" min="1" max="1000000" step="1" value="4500" />
+        </div>
+        <div class="field">
+          <label for="invoice-currency">Destination Currency</label>
+          <select id="invoice-currency"></select>
+        </div>
+        <div class="field">
+          <label for="private-terms">Protected Local Terms (comma-separated)</label>
+          <input id="private-terms" type="text" placeholder="Client LLC, Contact Name, Codename" />
+        </div>
+      </div>
+
+      <div class="split-io">
+        <div class="field">
+          <label for="contract-input">Raw Contract / SOW Text (stays in browser memory only)</label>
+          <textarea id="contract-input" rows="9"></textarea>
+        </div>
+        <div class="field">
+          <label for="redacted-preview">Redacted View (only this sanitized view is visible to AI tools)</label>
+          <pre id="redacted-preview" class="redacted-box"></pre>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="run-audit-btn" class="btn">Run 12-Rule Deterministic Audit</button>
+        <button type="button" id="stage-all-btn" class="btn btn-secondary">Stage All Suggested Redlines</button>
+      </div>
+
+      <div id="audit-summary" class="stats-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="findings-heading">
+      <h2 id="findings-heading">2. Contract Risk Audit &amp; Redline Clauses</h2>
+      <div tabindex="0" role="region" aria-labelledby="findings-caption" class="table-wrapper">
+        <table class="findings-table">
+          <caption id="findings-caption">Deterministic 12-rule risk audit with verbatim excerpts and protective counter-clauses</caption>
+          <thead>
+            <tr>
+              <th scope="col">Rule &amp; Severity</th>
+              <th scope="col">Finding &amp; Verbatim Clause</th>
+              <th scope="col">Suggested / Staged Redline</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="findings-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="seal-heading">
+      <h2 id="seal-heading">3. Seal Hash-Chained SHA-256 Negotiation Brief</h2>
+      <div class="seal-bar">
+        <div class="field" style="flex:1; min-width:220px;">
+          <label for="brief-label">Brief Label (non-PII)</label>
+          <input id="brief-label" type="text" value="SaaS SOW Counter-Proposal v1" maxlength="80" />
+        </div>
+        <button type="button" id="seal-brief-btn" class="btn">Seal Negotiation Brief</button>
+        <button type="button" id="verify-brief-btn" class="btn btn-secondary">Verify Latest SHA-256</button>
+        <button type="button" id="tamper-brief-btn" class="btn btn-secondary">Simulate 1-Byte Tamper</button>
+        <button type="button" id="download-brief-btn" class="btn btn-secondary" disabled>Export Markdown</button>
+      </div>
+      <div id="seal-status" class="verify-status" role="status"></div>
+      <ul id="receipt-list" class="receipt-list"></ul>
+    </section>
+
+    <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">4. Ask ScopeShield (BYOK 2-Agent Desk + PayRail Oracle Peer)</h2>
+      <p>Run <code>scopeshield_advisor</code> and <code>redline_specialist</code> locally on your own API key. Asking for payout rail comparisons triggers a Consent Card before contacting <strong>PayRail Oracle</strong> on a second origin with only anonymized amount and currency.</p>
+      <p class="assistant-note">Your messages and this page's redacted audit go only to the LLM provider you choose in the settings below. Raw client names, emails, phones, and IBANs are stripped first, and sealing a brief always asks for confirmation.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the ScopeShield workbench directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

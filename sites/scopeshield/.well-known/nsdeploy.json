@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "scopeshield_desk",
+      "front_man": "scopeshield_advisor",
+      "aliases": [
+        "scopeshield_desk",
+        "scopeshield_advisor"
+      ],
+      "url": "scopeshield_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

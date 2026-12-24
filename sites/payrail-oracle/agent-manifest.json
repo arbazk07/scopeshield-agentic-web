@@ -1,0 +1,81 @@
+{
+  "brand": "PayRail Oracle",
+  "networks": [
+    {
+      "name": "payrail_oracle",
+      "front_man": "payrail_oracle_assistant",
+      "hocon": "./payrail_oracle.network.json",
+      "description": "Compare cross-border freelance payout fees, live FX spreads, and net take-home across 7 payment rails.",
+      "tags": [
+        "agentified-website",
+        "payments",
+        "fx",
+        "freelance",
+        "oracle"
+      ],
+      "sample_queries": [
+        "Compare payout rails for a $4,500 USD invoice paid to PKR.",
+        "What is the current USD to EUR exchange rate and cheapest rail for $2,500?",
+        "Which payout rails and currencies does PayRail Oracle support?",
+        "Send $500 from my Wise account to my client."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Public read-only payout oracle; exposes bridge reads to any calling origin and contacts no peer agent sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "payrail_oracle",
+    "front_man": "payrail_oracle_assistant",
+    "available": false,
+    "reason": "This is a static bundle; peer sites invoke read actions via the browser action bridge."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "payrail_oracle",
+        "front_man": "payrail_oracle_assistant",
+        "aliases": [
+          "payrail_oracle",
+          "payrail_oracle_assistant"
+        ],
+        "url": "payrail_oracle"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_oracle_state",
+      "compare_payout_rails",
+      "get_live_fx_rate"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "payrail_oracle",
+  "front_man": "payrail_oracle_assistant",
+  "available": false,
+  "reason": "This is a static bundle; peer sites invoke read actions via the browser action bridge."
+}
