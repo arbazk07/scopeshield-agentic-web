@@ -359,23 +359,23 @@ body {
   margin-bottom: 24px;
 }
 
-.btn-hero-primary {
+.btn.btn-hero-primary {
   background: #ffffff;
   color: #0f172a;
   border-color: #ffffff;
 }
 
-.btn-hero-primary:hover {
+.btn.btn-hero-primary:hover {
   background: #e2e8f0;
 }
 
-.btn-hero-ghost {
+.btn.btn-hero-ghost {
   background: rgba(255, 255, 255, 0.08);
   color: #f8fafc;
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
-.btn-hero-ghost:hover {
+.btn.btn-hero-ghost:hover {
   background: rgba(255, 255, 255, 0.16);
 }
 
