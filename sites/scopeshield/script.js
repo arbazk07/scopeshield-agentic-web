@@ -5,8 +5,8 @@ import { CONTRACT_RULES, SAMPLE_CONTRACTS, auditContract } from "./js/contract-r
 import { SUPPORTED_CURRENCIES } from "./js/payout-math.js";
 import { createSealedReceipt, verifySealedReceipt } from "./js/receipt-crypto.js";
 
-const PAYRAIL_PARTNER_URL = "http://localhost:8081/payrail_oracle";
-const PAYRAIL_PAGE_URL = "http://localhost:8081/";
+const PAYRAIL_PARTNER_URL = "https://payrail-oracle.vercel.app/payrail_oracle";
+const PAYRAIL_PAGE_URL = "https://payrail-oracle.vercel.app/";
 
 export class ScopeShieldPage {
   constructor() {
