@@ -320,15 +320,16 @@ body {
 }
 
 .preset-chip {
-  min-block-size: 34px;
-  padding: 6px 12px;
+  min-block-size: 32px;
+  padding: 5px 10px;
   border-radius: 999px;
   border: 1px solid rgba(153, 246, 228, 0.35);
   background: rgba(255, 255, 255, 0.08);
   color: #f0fdfa;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
@@ -811,9 +812,10 @@ table.rails-table tbody tr.best-row td {
   padding: 14px;
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 0.79rem;
-  line-height: 1.5;
-  overflow-x: auto;
+  font-size: 0.77rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .embed-note {

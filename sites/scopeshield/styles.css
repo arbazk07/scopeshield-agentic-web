@@ -613,6 +613,13 @@ body {
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
+.field select {
+  height: 40px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
 .field input:hover,
 .field select:hover,
 .field textarea:hover {
@@ -779,6 +786,7 @@ body {
   min-block-size: 34px;
   padding: 6px 12px;
   font-size: 0.8rem;
+  white-space: nowrap;
 }
 
 .btn-secondary {
