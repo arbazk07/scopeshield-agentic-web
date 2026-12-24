@@ -10,23 +10,142 @@
   <script type="module" src="./site.js"></script>
 </head>
 <body>
-  <main class="wrap">
-    <header class="hero">
-      <span class="hero-badge">Open Agentic Web · MVP Profile 0.3 · Deny-by-Default sly_data + Cross-Origin Peer</span>
-      <h1>ScopeShield</h1>
-      <p>Catch freelance contract traps before signing—without leaking your client's NDA or PII. Runs 12 deterministic risk rules locally in your browser with zero AI key required, strips names/emails/IBANs automatically, calls <strong>PayRail Oracle</strong> on a second origin after a consent card for live net-payout math, and seals hash-chained SHA-256 negotiation briefs behind an explicit confirmation dialog.</p>
-    </header>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
-    <section class="panel" aria-labelledby="input-heading">
-      <h2 id="input-heading">1. Browser-Local Contract Vault &amp; PII Redactor (Zero-Key Deterministic Mode)</h2>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#main-content" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v5c0 4.97-3.05 9.13-7 10-3.95-.87-7-5.03-7-10V6l7-3z" />
+            <path d="M9.5 12l1.8 1.8 3.7-3.8" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ScopeShield</span>
+          <span class="brand-tag">Origin A · MVP 0.3</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="Primary">
+        <ul>
+          <li><a href="#vault-section">Vault</a></li>
+          <li><a href="#findings-section">12-Rule Audit</a></li>
+          <li><a href="#seal-section">SHA-256 Ledger</a></li>
+          <li><a href="#assistant">AI Desk</a></li>
+        </ul>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="live-pill" title="Raw contract PII stays in browser memory">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>sly_data Local</span>
+        </span>
+        <a class="peer-link" href="https://payrail-oracle.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <span>PayRail Oracle</span>
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 11L11 5M6.5 5H11v4.5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="7" width="10" height="7" rx="1.5" />
+              <path d="M5.5 7V5a2.5 2.5 0 015 0v2" />
+            </svg>
+            <span>Open Agentic Web · Deny-by-Default PII Firewall</span>
+          </div>
+          <h1 id="hero-title">Catch predatory freelance contract clauses without leaking your client’s NDA.</h1>
+          <p class="hero-lead">
+            Runs 12 deterministic contract risk rules directly in your browser with zero AI key required. Strips names, emails, phones, and IBANs locally before any agent sees the text, consults <strong>PayRail Oracle</strong> across origins behind a Consent Card, and seals tamper-evident SHA-256 negotiation briefs.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#findings-section" class="btn btn-hero-primary">Inspect Risk Findings</a>
+            <a href="#assistant" class="btn btn-hero-ghost">Open 2-Agent Desk</a>
+          </div>
+          <dl class="hero-metrics">
+            <div>
+              <dt>Deterministic Engine</dt>
+              <dd>12 Rules · 0 Keys</dd>
+            </div>
+            <div>
+              <dt>PII Egress Policy</dt>
+              <dd>Deny-by-Default</dd>
+            </div>
+            <div>
+              <dt>Peer Architecture</dt>
+              <dd>2 Live HTTPS Origins</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-telemetry" aria-label="Live privacy firewall and cross-origin architecture">
+          <div class="telemetry-head">
+            <span class="telemetry-title">Live Data Boundary</span>
+            <span class="telemetry-chip">Zero Raw PII Egress</span>
+          </div>
+          <ol class="flow-steps">
+            <li class="flow-step">
+              <span class="flow-icon flow-local" aria-hidden="true">01</span>
+              <div>
+                <strong>Browser Memory Vault</strong>
+                <span id="hero-redacted-stat">Scanning local contract &amp; stripping PII…</span>
+              </div>
+            </li>
+            <li class="flow-step">
+              <span class="flow-icon flow-audit" aria-hidden="true">02</span>
+              <div>
+                <strong>Sanitized 12-Rule Audit</strong>
+                <span id="hero-risk-stat">Evaluating clauses deterministically…</span>
+              </div>
+            </li>
+            <li class="flow-step">
+              <span class="flow-icon flow-peer" aria-hidden="true">03</span>
+              <div>
+                <strong>Cross-Origin Peer Consent</strong>
+                <span>Sends only anonymized USD + currency to <code>payrail-oracle.vercel.app</code></span>
+              </div>
+            </li>
+            <li class="flow-step">
+              <span class="flow-icon flow-seal" aria-hidden="true">04</span>
+              <div>
+                <strong>SHA-256 Receipt Gate</strong>
+                <span>Native modal confirmation before sealing brief</span>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section id="vault-section" class="panel" aria-labelledby="input-heading">
+      <div class="panel-head">
+        <div>
+          <span class="step-kicker">Step 01 · Browser-Local Vault</span>
+          <h2 id="input-heading">Contract Input &amp; Live PII Redactor</h2>
+          <p class="panel-sub">Paste any freelance MSA or SOW—or pick a preset below. Raw text stays strictly in browser memory; only the sanitized right-hand view is exposed to AI tools.</p>
+        </div>
+        <div class="sample-pills" role="group" aria-label="Quick sample contracts" id="sample-pills"></div>
+      </div>
+
       <div class="controls-grid">
         <div class="field">
-          <label for="sample-select">Load Sample Contract</label>
+          <label for="sample-select">Sample Contract Preset</label>
           <select id="sample-select"></select>
         </div>
         <div class="field">
           <label for="invoice-amount">Invoice / Scope Amount (USD)</label>
-          <input id="invoice-amount" type="number" min="1" max="1000000" step="1" value="4500" />
+          <div class="input-affix">
+            <span class="affix-prefix" aria-hidden="true">$</span>
+            <input id="invoice-amount" type="number" min="1" max="1000000" step="1" value="4500" />
+          </div>
         </div>
         <div class="field">
           <label for="invoice-currency">Destination Currency</label>
@@ -39,26 +158,63 @@
       </div>
 
       <div class="split-io">
-        <div class="field">
-          <label for="contract-input">Raw Contract / SOW Text (stays in browser memory only)</label>
-          <textarea id="contract-input" rows="9"></textarea>
+        <div class="io-card io-raw">
+          <div class="io-card-head">
+            <label for="contract-input">Raw Contract / SOW Text</label>
+            <span class="io-badge io-badge-local">
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="7" width="10" height="7" rx="1.5" />
+                <path d="M5.5 7V5a2.5 2.5 0 015 0v2" />
+              </svg>
+              Browser Memory Only
+            </span>
+          </div>
+          <textarea id="contract-input" rows="10" spellcheck="false"></textarea>
         </div>
-        <div class="field">
-          <label for="redacted-preview">Redacted View (only this sanitized view is visible to AI tools)</label>
-          <pre id="redacted-preview" class="redacted-box"></pre>
+
+        <div class="io-card io-sanitized">
+          <div class="io-card-head">
+            <span class="io-label" id="redacted-label">Sanitized Model View</span>
+            <span class="io-badge io-badge-safe">
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 8.5l3 3 7-7" />
+              </svg>
+              <span id="redacted-count-pill">Safe for AI Tools</span>
+            </span>
+          </div>
+          <pre id="redacted-preview" class="redacted-box" aria-labelledby="redacted-label"></pre>
         </div>
       </div>
 
       <div class="btn-row">
-        <button type="button" id="run-audit-btn" class="btn">Run 12-Rule Deterministic Audit</button>
+        <button type="button" id="run-audit-btn" class="btn btn-primary">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="7" cy="7" r="4.5" />
+            <path d="M10.5 10.5L14 14" />
+          </svg>
+          Run 12-Rule Deterministic Audit
+        </button>
         <button type="button" id="stage-all-btn" class="btn btn-secondary">Stage All Suggested Redlines</button>
       </div>
 
       <div id="audit-summary" class="stats-grid" aria-live="polite"></div>
     </section>
 
-    <section class="panel" aria-labelledby="findings-heading">
-      <h2 id="findings-heading">2. Contract Risk Audit &amp; Redline Clauses</h2>
+    <section id="findings-section" class="panel" aria-labelledby="findings-heading">
+      <div class="panel-head">
+        <div>
+          <span class="step-kicker">Step 02 · Risk Analysis &amp; Redlines</span>
+          <h2 id="findings-heading">Contract Risk Audit &amp; Protective Counter-Clauses</h2>
+          <p class="panel-sub">Every flagged clause cites the verbatim contract excerpt and pairs it with a ready-to-stage redline counter-clause.</p>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter risk rules" id="findings-filters">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All (12)</button>
+          <button type="button" class="filter-chip" data-filter="flagged" aria-pressed="false">Flagged</button>
+          <button type="button" class="filter-chip" data-filter="critical-high" aria-pressed="false">Critical &amp; High</button>
+          <button type="button" class="filter-chip" data-filter="staged" aria-pressed="false">Staged</button>
+        </div>
+      </div>
+
       <div tabindex="0" role="region" aria-labelledby="findings-caption" class="table-wrapper">
         <table class="findings-table">
           <caption id="findings-caption">Deterministic 12-rule risk audit with verbatim excerpts and protective counter-clauses</caption>
@@ -75,27 +231,51 @@
       </div>
     </section>
 
-    <section class="panel" aria-labelledby="seal-heading">
-      <h2 id="seal-heading">3. Seal Hash-Chained SHA-256 Negotiation Brief</h2>
+    <section id="seal-section" class="panel" aria-labelledby="seal-heading">
+      <div class="panel-head">
+        <div>
+          <span class="step-kicker">Step 03 · Cryptographic Audit Trail</span>
+          <h2 id="seal-heading">Seal Hash-Chained SHA-256 Negotiation Brief</h2>
+          <p class="panel-sub">Lock your sanitized audit, staged counter-clauses, and target payout scope into a verifiable Web Crypto SHA-256 hash chain.</p>
+        </div>
+      </div>
+
       <div class="seal-bar">
-        <div class="field" style="flex:1; min-width:220px;">
+        <div class="field seal-label-field">
           <label for="brief-label">Brief Label (non-PII)</label>
           <input id="brief-label" type="text" value="SaaS SOW Counter-Proposal v1" maxlength="80" />
         </div>
-        <button type="button" id="seal-brief-btn" class="btn">Seal Negotiation Brief</button>
-        <button type="button" id="verify-brief-btn" class="btn btn-secondary">Verify Latest SHA-256</button>
-        <button type="button" id="tamper-brief-btn" class="btn btn-secondary">Simulate 1-Byte Tamper</button>
-        <button type="button" id="download-brief-btn" class="btn btn-secondary" disabled>Export Markdown</button>
+        <div class="seal-actions">
+          <button type="button" id="seal-brief-btn" class="btn btn-primary">Seal Negotiation Brief</button>
+          <button type="button" id="verify-brief-btn" class="btn btn-secondary">Verify Latest SHA-256</button>
+          <button type="button" id="tamper-brief-btn" class="btn btn-danger-ghost">Simulate 1-Byte Tamper</button>
+          <button type="button" id="download-brief-btn" class="btn btn-secondary" disabled>Export Markdown</button>
+        </div>
       </div>
+
       <div id="seal-status" class="verify-status" role="status"></div>
       <ul id="receipt-list" class="receipt-list"></ul>
     </section>
 
     <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">4. Ask ScopeShield (BYOK 2-Agent Desk + PayRail Oracle Peer)</h2>
-      <p>Run <code>scopeshield_advisor</code> and <code>redline_specialist</code> locally on your own API key. Asking for payout rail comparisons triggers a Consent Card before contacting <strong>PayRail Oracle</strong> on a second origin with only anonymized amount and currency.</p>
+      <div class="panel-head">
+        <div>
+          <span class="step-kicker">Step 04 · Multi-Agent Browser Runtime</span>
+          <h2 id="assistant-heading">Ask ScopeShield (BYOK 2-Agent Desk + PayRail Oracle Peer)</h2>
+          <p class="panel-sub">Runs <code>scopeshield_advisor</code> and <code>redline_specialist</code> locally on your own API key (Otari, OpenAI, Anthropic, Gemini, or OpenRouter). Asking for payout comparisons triggers a Consent Card before calling <strong>PayRail Oracle</strong> with only anonymized USD amount and currency.</p>
+        </div>
+      </div>
+
+      <div class="prompt-suggestions" aria-label="Example prompts">
+        <span class="prompt-suggestions-label">Try asking:</span>
+        <button type="button" class="prompt-chip" data-prompt="Summarize the critical and high risk traps in this contract and recommend which redlines to stage first.">Summarize top contract traps</button>
+        <button type="button" class="prompt-chip" data-prompt="Ask PayRail Oracle to compare cross-border payout rails for this invoice amount and destination currency.">Compare payout rails on PayRail Oracle</button>
+        <button type="button" class="prompt-chip" data-prompt="Stage protective redlines for the IP ownership and Net-60 payment clauses, then seal a negotiation brief titled 'Agency SOW Redline v1'.">Stage redlines &amp; seal SHA-256 brief</button>
+      </div>
+
       <p class="assistant-note">Your messages and this page's redacted audit go only to the LLM provider you choose in the settings below. Raw client names, emails, phones, and IBANs are stripped first, and sealing a brief always asks for confirmation.</p>
-      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the ScopeShield workbench directly.</p>
+      <p id="assistant-status" role="status" class="assistant-status-bar">Connecting the assistant… If this message stays, the assistant could not load. You can still use the ScopeShield workbench directly.</p>
+
       <div id="agent-app">
         <div data-ns-slot="header"></div>
         <div class="assistant-panels">
@@ -106,5 +286,16 @@
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>ScopeShield</strong> · Origin A (GitHub Pages) · Open Agentic Web MVP Profile 0.3</p>
+      <div class="footer-links">
+        <a href="https://payrail-oracle.vercel.app/" target="_blank" rel="noopener noreferrer">Origin B: PayRail Oracle</a>
+        <a href="./agent-manifest.json" target="_blank" rel="noopener noreferrer">agent-manifest.json</a>
+        <a href="https://github.com/arbazk07/scopeshield-agentic-web" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

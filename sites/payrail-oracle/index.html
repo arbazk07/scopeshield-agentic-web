@@ -11,30 +11,127 @@
   <script type="module" src="./site.js"></script>
 </head>
 <body>
-  <main class="wrap">
-    <header class="hero">
-      <span class="hero-badge">Open Agentic Web Peer · MVP Profile 0.3 · Public Bridge (callerOrigins: "*")</span>
-      <h1>PayRail Oracle</h1>
-      <p>Deterministic cross-border freelance payout &amp; FX spread comparator. Calculates exact net take-home across 7 payment rails in your browser with zero API key needed—and shares 3 public read-only actions so any peer agentic website can verify fees after a consent card.</p>
-    </header>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
-    <section class="panel" aria-labelledby="workbench-heading">
-      <h2 id="workbench-heading">Live Payout Comparator (Zero-Key Deterministic Mode)</h2>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#main-content" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h12l-3-3" />
+            <path d="M20 17H8l3 3" />
+            <circle cx="18" cy="7" r="2" />
+            <circle cx="6" cy="17" r="2" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">PayRail Oracle</span>
+          <span class="brand-tag">Origin B · Public Peer</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="Primary">
+        <ul>
+          <li><a href="#workbench-section">Comparator</a></li>
+          <li><a href="#component-section">Embed Widget</a></li>
+          <li><a href="#assistant">AI Network</a></li>
+        </ul>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="live-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>CORS * · Read-Only</span>
+        </span>
+        <a class="peer-link" href="https://arbazk07.github.io/scopeshield-agentic-web/" target="_blank" rel="noopener noreferrer">
+          <span>ScopeShield Desk</span>
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 11L11 5M6.5 5H11v4.5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="8" cy="8" r="6" />
+              <path d="M2.5 8h11M8 2a9.5 9.5 0 010 12M8 2a9.5 9.5 0 000 12" />
+            </svg>
+            <span>Open Agentic Web Peer · MVP Profile 0.3 · Public Action Bridge</span>
+          </div>
+          <h1 id="hero-title">See what cross-border payout rails actually cost you.</h1>
+          <p class="hero-lead">
+            Deterministic payout &amp; FX spread comparator across 7 global freelance rails—zero API key needed. Exposes 3 public read-only actions over CORS so peer agentic websites like <strong>ScopeShield</strong> can verify exact net take-home behind a user Consent Card.
+          </p>
+
+          <div class="preset-row" role="group" aria-label="Quick invoice presets">
+            <span class="preset-label">Quick scenarios:</span>
+            <button type="button" class="preset-chip" data-amount="4500" data-currency="PKR">$4,500 → PKR</button>
+            <button type="button" class="preset-chip" data-amount="3200" data-currency="AED">$3,200 → AED</button>
+            <button type="button" class="preset-chip" data-amount="8000" data-currency="EUR">$8,000 → EUR</button>
+            <button type="button" class="preset-chip" data-amount="1500" data-currency="INR">$1,500 → INR</button>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry" aria-label="Cross-origin public peer interface">
+          <div class="telemetry-head">
+            <span class="telemetry-title">Public Peer Bridge</span>
+            <span class="telemetry-chip">callerOrigins: "*"</span>
+          </div>
+          <ul class="bridge-list">
+            <li>
+              <code>get_oracle_state</code>
+              <span>Fee schedules, currencies &amp; latest SHA-256 digest</span>
+            </li>
+            <li>
+              <code>compare_payout_rails</code>
+              <span>Exact net payout across Wise, USDC, Payoneer, Stripe, SWIFT, PayPal &amp; Upwork</span>
+            </li>
+            <li>
+              <code>get_live_fx_rate</code>
+              <span>Frankfurter ECB mid-market reference with dated fallback</span>
+            </li>
+          </ul>
+          <div class="telemetry-foot" id="hero-fx-badge">FX Feed: Initializing reference rate…</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="workbench-section" class="panel" aria-labelledby="workbench-heading">
+      <div class="panel-head">
+        <div>
+          <span class="step-kicker">Step 01 · Deterministic Fee Engine</span>
+          <h2 id="workbench-heading">Live Payout Comparator (Zero-Key Mode)</h2>
+          <p class="panel-sub">Enter any USD invoice and destination currency to rank all 7 rails by highest net take-home, complete with FX spread and tamper-evident SHA-256 quote digest.</p>
+        </div>
+      </div>
+
       <form id="oracle-form" class="oracle-form">
         <div class="field">
           <label for="amount-usd">Gross Invoice Amount (USD)</label>
-          <input id="amount-usd" name="amountUsd" type="number" min="1" max="1000000" step="1" value="4500" required />
+          <div class="input-affix">
+            <span class="affix-prefix" aria-hidden="true">$</span>
+            <input id="amount-usd" name="amountUsd" type="number" min="1" max="1000000" step="1" value="4500" required />
+          </div>
         </div>
         <div class="field">
           <label for="target-currency">Destination Currency</label>
           <select id="target-currency" name="targetCurrency"></select>
         </div>
-        <button type="submit" class="btn">Compare 7 Payout Rails</button>
+        <button type="submit" class="btn btn-primary">Compare 7 Payout Rails</button>
       </form>
 
       <div id="oracle-summary" class="stats-grid" aria-live="polite"></div>
 
-      <div id="payout-chart"></div>
+      <figure class="chart-frame">
+        <div id="payout-chart"></div>
+        <figcaption class="chart-caption">Net USD-equivalent take-home across all 7 payout rails (dashed line marks gross invoice amount).</figcaption>
+      </figure>
 
       <div tabindex="0" role="region" aria-labelledby="rails-table-caption" class="table-wrapper">
         <table class="rails-table">
@@ -54,31 +151,63 @@
       </div>
 
       <div class="receipt-box">
-        <div>
-          <strong>SHA-256 Quote Digest:</strong>
+        <div class="receipt-info">
+          <span class="receipt-label">Web Crypto SHA-256 Quote Digest</span>
           <div id="receipt-hash" class="receipt-hash">Calculating…</div>
         </div>
-        <div>
-          <button type="button" id="verify-receipt-btn" class="btn btn-secondary">Verify SHA-256</button>
-          <button type="button" id="tamper-receipt-btn" class="btn btn-secondary">Simulate +$1 Tamper</button>
+        <div class="receipt-actions">
+          <button type="button" id="copy-hash-btn" class="btn btn-sm btn-secondary">Copy Hash</button>
+          <button type="button" id="verify-receipt-btn" class="btn btn-sm btn-secondary">Verify SHA-256</button>
+          <button type="button" id="tamper-receipt-btn" class="btn btn-sm btn-danger-ghost">Simulate +$1 Tamper</button>
         </div>
       </div>
       <div id="receipt-verify-status" class="verify-status" role="status"></div>
     </section>
 
-    <section class="panel" aria-labelledby="component-heading">
-      <h2 id="component-heading">Reusable Community Building Block: <code>&lt;payrail-quote&gt;</code> Web Component</h2>
-      <p>Any website or marketplace can embed live payout quotes with one tag, or call this origin's <code>payrail_oracle</code> agent network across origins via its action bridge.</p>
-      <payrail-quote amount="4500" currency="PKR"></payrail-quote>
-      <pre class="embed-code">&lt;script type="module" src="./js/payrail-quote-element.js"&gt;&lt;/script&gt;
+    <section id="component-section" class="panel" aria-labelledby="component-heading">
+      <div class="panel-head">
+        <div>
+          <span class="step-kicker">Step 02 · Reusable Open Web Building Block</span>
+          <h2 id="component-heading">Drop-In <code>&lt;payrail-quote&gt;</code> Web Component</h2>
+          <p class="panel-sub">Any marketplace, invoice portal, or freelance community can embed live payout quotes with one Shadow DOM tag—or invoke this origin's <code>payrail_oracle</code> agent network across origins.</p>
+        </div>
+      </div>
+
+      <div class="embed-grid">
+        <div class="embed-preview">
+          <payrail-quote amount="4500" currency="PKR"></payrail-quote>
+        </div>
+        <div class="embed-snippet-card">
+          <div class="embed-snippet-head">
+            <span>HTML Embed Snippet</span>
+            <button type="button" id="copy-embed-btn" class="btn btn-sm btn-secondary">Copy Snippet</button>
+          </div>
+          <pre id="embed-code-text" class="embed-code">&lt;script type="module" src="https://payrail-oracle.vercel.app/js/payrail-quote-element.js"&gt;&lt;/script&gt;
 &lt;payrail-quote amount="4500" currency="PKR"&gt;&lt;/payrail-quote&gt;</pre>
+          <p class="embed-note">Zero external dependencies · Encapsulated open Shadow DOM · Automatically reacts when <code>amount</code> or <code>currency</code> attributes change.</p>
+        </div>
+      </div>
     </section>
 
     <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask PayRail Oracle (BYOK Multi-Agent Network)</h2>
-      <p>Query our 2-agent Neuro SAN network (<code>payrail_oracle_assistant</code> + <code>fx_fee_analyst</code>) in your browser using your own API key.</p>
+      <div class="panel-head">
+        <div>
+          <span class="step-kicker">Step 03 · Multi-Agent Browser Runtime</span>
+          <h2 id="assistant-heading">Ask PayRail Oracle (BYOK 2-Agent Network)</h2>
+          <p class="panel-sub">Query our 2-agent Neuro SAN network (<code>payrail_oracle_assistant</code> + <code>fx_fee_analyst</code>) directly in your browser using your own API key.</p>
+        </div>
+      </div>
+
+      <div class="prompt-suggestions" aria-label="Example prompts">
+        <span class="prompt-suggestions-label">Try asking:</span>
+        <button type="button" class="prompt-chip" data-prompt="Compare Wise, Payoneer, and SWIFT for a $4,500 USD invoice paid out in PKR.">Compare Wise vs Payoneer vs SWIFT ($4,500 → PKR)</button>
+        <button type="button" class="prompt-chip" data-prompt="What is the live USD to EUR mid-market exchange rate right now?">Check live USD → EUR rate</button>
+        <button type="button" class="prompt-chip" data-prompt="How much do I lose in total fees and FX spread if a client pays $6,000 via PayPal to AED?">Calculate PayPal drag ($6,000 → AED)</button>
+      </div>
+
       <p class="assistant-note">Your messages and this page's data go only to the LLM provider you choose in the settings below. PayRail Oracle never stores or sees your key.</p>
-      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the workbench directly.</p>
+      <p id="assistant-status" role="status" class="assistant-status-bar">Connecting the assistant… If this message stays, the assistant could not load. You can still use the workbench directly.</p>
+
       <div id="agent-app">
         <div data-ns-slot="header"></div>
         <div class="assistant-panels">
@@ -89,5 +218,16 @@
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>PayRail Oracle</strong> · Origin B (Vercel) · Open Agentic Web MVP Profile 0.3</p>
+      <div class="footer-links">
+        <a href="https://arbazk07.github.io/scopeshield-agentic-web/" target="_blank" rel="noopener noreferrer">Origin A: ScopeShield</a>
+        <a href="./agent-manifest.json" target="_blank" rel="noopener noreferrer">agent-manifest.json</a>
+        <a href="https://github.com/arbazk07/scopeshield-agentic-web" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

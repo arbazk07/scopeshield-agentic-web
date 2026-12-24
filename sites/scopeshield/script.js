@@ -12,6 +12,7 @@ export class ScopeShieldPage {
   constructor() {
     this.version = 0;
     this.activeSampleId = "predatory_agency_sow";
+    this.activeFilter = "all";
     const initial = SAMPLE_CONTRACTS[this.activeSampleId];
     // Raw unredacted contract and privateTerms remain strictly browser-local (never returned to model tools).
     this._rawContractText = initial.text;
@@ -303,6 +304,7 @@ export class ScopeShieldPage {
   mountDom() {
     if (typeof document === "undefined") return;
     const sampleSelect = document.querySelector("#sample-select");
+    const samplePills = document.querySelector("#sample-pills");
     const currencySelect = document.querySelector("#invoice-currency");
     const amountInput = document.querySelector("#invoice-amount");
     const privateInput = document.querySelector("#private-terms");
@@ -324,6 +326,20 @@ export class ScopeShieldPage {
       sampleSelect.value = this.activeSampleId;
     }
 
+    if (samplePills && !samplePills.children.length) {
+      for (const s of Object.values(SAMPLE_CONTRACTS)) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "sample-pill";
+        chip.dataset.sampleId = s.id;
+        chip.textContent = s.label.split("—")[0].trim();
+        chip.addEventListener("click", () => {
+          this.loadSample(s.id);
+        });
+        samplePills.append(chip);
+      }
+    }
+
     if (currencySelect && !currencySelect.options.length) {
       for (const cur of SUPPORTED_CURRENCIES) {
         const opt = document.createElement("option");
@@ -337,6 +353,25 @@ export class ScopeShieldPage {
     sampleSelect?.addEventListener("change", () => {
       this.loadSample(sampleSelect.value);
     });
+
+    for (const filterBtn of document.querySelectorAll("#findings-filters [data-filter]")) {
+      filterBtn.addEventListener("click", () => {
+        this.activeFilter = filterBtn.getAttribute("data-filter") || "all";
+        this.render();
+      });
+    }
+
+    for (const promptBtn of document.querySelectorAll(".prompt-chip[data-prompt]")) {
+      promptBtn.addEventListener("click", () => {
+        const text = promptBtn.getAttribute("data-prompt") || "";
+        const input = document.querySelector("#ns-input");
+        if (input) {
+          input.value = text;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.focus();
+        }
+      });
+    }
 
     auditBtn?.addEventListener("click", () => {
       const terms = (privateInput?.value || "")
@@ -370,10 +405,10 @@ export class ScopeShieldPage {
       const statusEl = document.querySelector("#seal-status");
       if (statusEl) {
         if (res.ok) {
-          statusEl.textContent = `Sealed ${res.receiptId} — SHA-256: ${res.sha256.slice(0, 20)}…`;
+          statusEl.textContent = `✓ Sealed ${res.receiptId} — SHA-256: ${res.sha256.slice(0, 20)}…`;
           statusEl.className = "verify-status pass";
         } else {
-          statusEl.textContent = res.reason;
+          statusEl.textContent = `✕ ${res.reason}`;
           statusEl.className = "verify-status fail";
         }
       }
@@ -408,29 +443,42 @@ export class ScopeShieldPage {
     const el = document.querySelector("#seal-status");
     if (!el) return;
     if (!res.ok) {
-      el.textContent = res.reason;
+      el.textContent = `⚠ ${res.reason}`;
       el.className = "verify-status warn";
       return;
     }
     if (res.valid) {
-      el.textContent = `VERIFIED — Receipt SHA-256 intact (${res.actual.slice(0, 18)}…).`;
+      el.textContent = `✓ VERIFIED — Receipt SHA-256 intact (${res.actual.slice(0, 18)}…).`;
       el.className = "verify-status pass";
     } else {
-      el.textContent = `TAMPER DETECTED — expected ${res.expected.slice(0, 16)}…, stored ${res.actual.slice(0, 16)}….`;
+      el.textContent = `✕ TAMPER DETECTED — expected ${res.expected.slice(0, 16)}…, stored ${res.actual.slice(0, 16)}….`;
       el.className = "verify-status fail";
     }
   }
 
   render() {
+    const sampleSelect = document.querySelector("#sample-select");
     const contractTextarea = document.querySelector("#contract-input");
     const privateInput = document.querySelector("#private-terms");
     const amountInput = document.querySelector("#invoice-amount");
     const currencySelect = document.querySelector("#invoice-currency");
     const redactedBox = document.querySelector("#redacted-preview");
+    const redactedPill = document.querySelector("#redacted-count-pill");
+    const heroRedactedStat = document.querySelector("#hero-redacted-stat");
+    const heroRiskStat = document.querySelector("#hero-risk-stat");
     const summaryEl = document.querySelector("#audit-summary");
     const tbody = document.querySelector("#findings-tbody");
     const receiptsEl = document.querySelector("#receipt-list");
     const downloadBtn = document.querySelector("#download-brief-btn");
+
+    if (sampleSelect && SAMPLE_CONTRACTS[this.activeSampleId]) {
+      sampleSelect.value = this.activeSampleId;
+    }
+    for (const chip of document.querySelectorAll(".sample-pill")) {
+      const active = chip.dataset.sampleId === this.activeSampleId;
+      chip.classList.toggle("is-active", active);
+      chip.setAttribute("aria-pressed", String(active));
+    }
 
     if (contractTextarea && contractTextarea.value !== this._rawContractText) {
       contractTextarea.value = this._rawContractText;
@@ -438,16 +486,62 @@ export class ScopeShieldPage {
     if (privateInput) privateInput.value = this._privateTerms.join(", ");
     if (amountInput) amountInput.value = String(this.invoiceAmountUsd);
     if (currencySelect) currencySelect.value = this.targetCurrency;
-    if (redactedBox) redactedBox.textContent = this.redaction.redactedText;
+
+    if (redactedBox) {
+      redactedBox.innerHTML = highlightRedactedTokens(this.redaction.redactedText);
+    }
+    if (redactedPill) {
+      redactedPill.textContent = `${this.redaction.stats.total} PII Tokens Stripped`;
+    }
+
+    const stagedCount = Object.keys(this.stagedRedlines).length;
+    const flaggedFindings = this.audit.findings.filter((f) => f.status !== "ok");
+    const flaggedCount = flaggedFindings.length;
+    const critHighCount = flaggedFindings.filter((f) => f.severity === "critical" || f.severity === "high").length;
+
+    if (heroRedactedStat) {
+      heroRedactedStat.textContent = `${this.redaction.stats.total} sensitive tokens redacted locally (${this._privateTerms.length} custom terms)`;
+    }
+    if (heroRiskStat) {
+      heroRiskStat.textContent = `Grade ${this.audit.grade} (${this.audit.riskScore}/100) · ${flaggedCount} of ${CONTRACT_RULES.length} rules flagged`;
+    }
+
+    // Update filter chip counts + pressed state
+    for (const btn of document.querySelectorAll("#findings-filters [data-filter]")) {
+      const mode = btn.getAttribute("data-filter");
+      const active = mode === this.activeFilter;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+      if (mode === "all") btn.textContent = `All (${CONTRACT_RULES.length})`;
+      if (mode === "flagged") btn.textContent = `Flagged (${flaggedCount})`;
+      if (mode === "critical-high") btn.textContent = `Critical & High (${critHighCount})`;
+      if (mode === "staged") btn.textContent = `Staged (${stagedCount})`;
+    }
 
     if (summaryEl) {
-      const stagedCount = Object.keys(this.stagedRedlines).length;
-      const flaggedCount = this.audit.findings.filter((f) => f.status !== "ok").length;
+      const pct = flaggedCount ? Math.round((stagedCount / flaggedCount) * 100) : 100;
+      const ringCircumference = 2 * Math.PI * 24;
+      const ringDash = Math.round((this.audit.riskScore / 100) * ringCircumference);
+      const ringColor =
+        this.audit.grade === "F" || this.audit.grade === "D"
+          ? "var(--critical-fg)"
+          : this.audit.grade === "C"
+          ? "var(--medium-fg)"
+          : "var(--ok-fg)";
+
       summaryEl.innerHTML = `
-        <div class="stat-card grade-${this.audit.grade.toLowerCase()}">
-          <span class="stat-label">Risk Grade</span>
-          <strong class="stat-value">Grade ${this.audit.grade} (${this.audit.riskScore}/100)</strong>
-          <span class="stat-sub">${this.audit.counts.critical} critical · ${this.audit.counts.high} high · ${this.audit.counts.medium} medium</span>
+        <div class="stat-card grade-card grade-${this.audit.grade.toLowerCase()}">
+          <svg class="risk-ring" viewBox="0 0 60 60" role="img" aria-label="Risk grade ${escapeHtml(this.audit.grade)}, score ${this.audit.riskScore} out of 100">
+            <circle cx="30" cy="30" r="24" fill="none" stroke="var(--border)" stroke-width="5" />
+            <circle cx="30" cy="30" r="24" fill="none" stroke="${ringColor}" stroke-width="5" stroke-linecap="round"
+              stroke-dasharray="${ringDash} ${Math.round(ringCircumference)}" transform="rotate(-90 30 30)" />
+            <text x="30" y="35" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="800">${escapeHtml(this.audit.grade)}</text>
+          </svg>
+          <div class="stat-body">
+            <span class="stat-label">Risk Grade</span>
+            <strong class="stat-value">Grade ${this.audit.grade} (${this.audit.riskScore}/100)</strong>
+            <span class="stat-sub">${this.audit.counts.critical} critical · ${this.audit.counts.high} high · ${this.audit.counts.medium} medium</span>
+          </div>
         </div>
         <div class="stat-card">
           <span class="stat-label">PII Kept Local (sly_data)</span>
@@ -457,50 +551,63 @@ export class ScopeShieldPage {
         <div class="stat-card">
           <span class="stat-label">Negotiation Progress</span>
           <strong class="stat-value">${stagedCount} / ${flaggedCount} redlines staged</strong>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${pct}%"></div></div>
           <span class="stat-sub">Scope: $${this.invoiceAmountUsd.toLocaleString()} USD → ${this.targetCurrency} · v${this.version}</span>
         </div>`;
     }
 
     if (tbody) {
-      tbody.innerHTML = this.audit.findings
-        .map((f) => {
-          const isFlagged = f.status !== "ok";
-          const staged = this.stagedRedlines[f.id];
-          const actionHtml = isFlagged
-            ? `<button type="button" class="btn btn-sm ${staged ? "btn-staged" : "btn-secondary"}" data-stage-rule="${escapeHtml(f.id)}">${staged ? "Staged ✓" : "Stage Redline"}</button>`
-            : `<span class="ok-badge">Clean</span>`;
-          return `
-            <tr class="${isFlagged ? `row-${f.severity}` : "row-ok"}">
-              <th scope="row">
-                <span class="sev sev-${isFlagged ? f.severity : "ok"}">${isFlagged ? f.severity.toUpperCase() : "OK"}</span>
-                ${escapeHtml(f.title)}
-              </th>
-              <td>
-                <div>${escapeHtml(f.summary)}</div>
-                ${f.quote ? `<blockquote class="quote">“${escapeHtml(f.quote)}”</blockquote>` : ""}
-              </td>
-              <td>
-                ${staged ? `<div class="staged-text">${escapeHtml(staged)}</div>` : f.suggestedRedline ? `<div class="suggested-text">${escapeHtml(f.suggestedRedline)}</div>` : "—"}
-              </td>
-              <td>${actionHtml}</td>
-            </tr>`;
-        })
-        .join("");
+      const visibleFindings = this.audit.findings.filter((f) => {
+        if (this.activeFilter === "flagged") return f.status !== "ok";
+        if (this.activeFilter === "critical-high") return f.status !== "ok" && (f.severity === "critical" || f.severity === "high");
+        if (this.activeFilter === "staged") return Boolean(this.stagedRedlines[f.id]);
+        return true;
+      });
 
-      for (const btn of tbody.querySelectorAll("[data-stage-rule]")) {
-        btn.addEventListener("click", () => {
-          const ruleId = btn.getAttribute("data-stage-rule");
-          const finding = this.audit.findings.find((f) => f.id === ruleId);
-          if (finding?.suggestedRedline) {
-            this.stageRedline(ruleId, finding.suggestedRedline);
-          }
-        });
+      if (!visibleFindings.length) {
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="4">No rules match this filter right now. Switch to <strong>All (${CONTRACT_RULES.length})</strong> to view every rule.</td></tr>`;
+      } else {
+        tbody.innerHTML = visibleFindings
+          .map((f) => {
+            const isFlagged = f.status !== "ok";
+            const staged = this.stagedRedlines[f.id];
+            const sevIcon = !isFlagged ? "✓" : f.severity === "critical" ? "!" : f.severity === "high" ? "▲" : "◆";
+            const actionHtml = isFlagged
+              ? `<button type="button" class="btn btn-sm ${staged ? "btn-staged" : "btn-secondary"}" data-stage-rule="${escapeHtml(f.id)}">${staged ? "Staged ✓" : "Stage Redline"}</button>`
+              : `<span class="ok-badge">✓ Clean</span>`;
+            return `
+              <tr class="${isFlagged ? `row-${f.severity}` : "row-ok"}">
+                <th scope="row">
+                  <span class="sev sev-${isFlagged ? f.severity : "ok"}"><span aria-hidden="true">${sevIcon}</span> ${isFlagged ? f.severity.toUpperCase() : "OK"}</span>
+                  <span class="rule-title">${escapeHtml(f.title)}</span>
+                </th>
+                <td>
+                  <div>${escapeHtml(f.summary)}</div>
+                  ${f.quote ? `<blockquote class="quote">“${escapeHtml(f.quote)}”</blockquote>` : ""}
+                </td>
+                <td>
+                  ${staged ? `<div class="staged-text">${escapeHtml(staged)}</div>` : f.suggestedRedline ? `<div class="suggested-text">${escapeHtml(f.suggestedRedline)}</div>` : "—"}
+                </td>
+                <td>${actionHtml}</td>
+              </tr>`;
+          })
+          .join("");
+
+        for (const btn of tbody.querySelectorAll("[data-stage-rule]")) {
+          btn.addEventListener("click", () => {
+            const ruleId = btn.getAttribute("data-stage-rule");
+            const finding = this.audit.findings.find((f) => f.id === ruleId);
+            if (finding?.suggestedRedline) {
+              this.stageRedline(ruleId, finding.suggestedRedline);
+            }
+          });
+        }
       }
     }
 
     if (receiptsEl) {
       if (!this.sealedBriefs.length) {
-        receiptsEl.innerHTML = `<li class="empty">No sealed briefs yet. Stage redlines and click "Seal Negotiation Brief" (or ask the assistant).</li>`;
+        receiptsEl.innerHTML = `<li class="empty">No sealed briefs yet. Stage redlines above and click <strong>Seal Negotiation Brief</strong> (or ask the assistant).</li>`;
       } else {
         receiptsEl.innerHTML = this.sealedBriefs
           .slice()
@@ -508,12 +615,31 @@ export class ScopeShieldPage {
           .map(
             (r, idx) => `
             <li class="receipt-item">
-              <div><strong>${escapeHtml(r.payload.briefLabel)}</strong> · Grade ${escapeHtml(r.payload.grade)} · ${Object.keys(r.payload.stagedRedlines).length} redlines</div>
-              <div class="receipt-hash">SHA-256: ${escapeHtml(r.sha256)}</div>
+              <div class="receipt-top">
+                <strong>${escapeHtml(r.payload.briefLabel)}</strong>
+                <span class="sev sev-ok">BRIEF-${this.sealedBriefs.length - idx} · Grade ${escapeHtml(r.payload.grade)} · ${Object.keys(r.payload.stagedRedlines).length} redlines</span>
+              </div>
+              <div class="receipt-hash-row">
+                <span class="receipt-hash">SHA-256: ${escapeHtml(r.sha256)}</span>
+                <button type="button" class="btn btn-sm btn-secondary" data-copy-hash="${escapeHtml(r.sha256)}">Copy Hash</button>
+              </div>
               <div class="receipt-meta">Prev: ${escapeHtml(r.prevHash ? r.prevHash.slice(0, 16) + "…" : "GENESIS")} · ${escapeHtml(r.sealedAt)}</div>
             </li>`
           )
           .join("");
+
+        for (const copyBtn of receiptsEl.querySelectorAll("[data-copy-hash]")) {
+          copyBtn.addEventListener("click", async () => {
+            const hash = copyBtn.getAttribute("data-copy-hash") || "";
+            try {
+              await navigator.clipboard.writeText(hash);
+              copyBtn.textContent = "Copied ✓";
+              setTimeout(() => { copyBtn.textContent = "Copy Hash"; }, 1400);
+            } catch {
+              copyBtn.textContent = "Copy failed";
+            }
+          });
+        }
       }
     }
 
@@ -521,6 +647,11 @@ export class ScopeShieldPage {
       downloadBtn.disabled = this.sealedBriefs.length === 0;
     }
   }
+}
+
+function highlightRedactedTokens(text) {
+  const escaped = escapeHtml(text);
+  return escaped.replace(/\[[A-Z0-9_]+\]/g, (token) => `<mark class="redacted-token">${token}</mark>`);
 }
 
 function escapeHtml(text) {
